@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="bp" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1024.0" stylesheets="@Css/BuildingManager-CSS.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.innospace.app.BossController">
+   <left>
+      <Pane prefHeight="720.0" prefWidth="200.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="107.0" fitWidth="160.0" onMouseClicked="#page0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../Picture/innospace_logo.png" />
+               </image>
+            </ImageView>
+            <Button layoutX="20.0" layoutY="670.0" mnemonicParsing="false" onAction="#logOut" prefHeight="25.0" prefWidth="120.0" style="-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 0);" styleClass="logOutBtn" text="Log out" textFill="WHITE" />
+            <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="300.0" mnemonicParsing="false" onMouseClicked="#page3" prefHeight="60.0" prefWidth="160.0" styleClass="nav-btn" text="Báo cáo tháng" textAlignment="CENTER">
+               <graphic>
+                  <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Picture/bill.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="173.0" mnemonicParsing="false" onMouseClicked="#page1" prefHeight="60.0" prefWidth="160.0" styleClass="nav-btn" text="Cơ sở" textAlignment="CENTER">
+               <graphic>
+                  <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Picture/apartment.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutX="-4.0" layoutY="240.0" mnemonicParsing="false" onMouseClicked="#page2" prefHeight="60.0" prefWidth="160.0" styleClass="nav-btn" text="Nhân viên" textAlignment="CENTER">
+               <graphic>
+                  <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true" smooth="false">
+                     <image>
+                        <Image url="@../../../Picture/customer.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="15.0" layoutY="541.0" mnemonicParsing="false" onMouseClicked="#page1" prefHeight="60.0" prefWidth="160.0" styleClass="nav-btn" text="Báo cáo" textAlignment="CENTER">
+               <graphic>
+                  <ImageView fitHeight="30" fitWidth="40" layoutX="-1.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../../../Picture/statistical.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+         </children>
+      </Pane>
+   </left>
+   <center>
+      <Pane fx:id="mp" onMouseClicked="#loadHour" prefHeight="720.0" prefWidth="864.0" styleClass="content-area" BorderPane.alignment="CENTER">
+         <children>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="71.0" layoutY="28.0" prefHeight="30.0" prefWidth="722.0" style="-fx-background-color: rgba(22,163,74,0.85);" text="INNOSpace Co-working" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font></Label>
+            <Pane layoutX="45.0" layoutY="431.0" opacity="0.8" prefHeight="269.0" prefWidth="235.0" style="-fx-background-color: rgb(255, 255, 255); -fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);">
+               <children>
+                  <Label alignment="CENTER" layoutX="33.0" layoutY="8.0" prefHeight="30.0" prefWidth="170.0" text="Doanh thu tháng (triệu)" textAlignment="CENTER" textFill="WHITE" />
+                  <Label fx:id="monthlyRevenueLabel" alignment="CENTER" layoutX="7.0" layoutY="23.0" prefHeight="241.0" prefWidth="221.0" text=" " textAlignment="CENTER" textFill="WHITE">
+                     <font>
+                        <Font size="30.0" />
+                     </font></Label>
+               </children></Pane>
+            <Pane layoutX="370.0" layoutY="97.0" opacity="0.8" prefHeight="320.0" prefWidth="460.0" style="-fx-background-color: rgb(255, 255, 255); -fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);">
+               <children>
+                  <Label alignment="CENTER" layoutX="88.0" layoutY="2.0" prefHeight="35.0" prefWidth="284.0" text="Phí vận hành tháng (triệu)" textAlignment="CENTER" textFill="WHITE" />
+                  <BarChart fx:id="barChartOfMonthlyOpex" layoutX="1.0" layoutY="37.0" prefHeight="281.0" prefWidth="459.0">
+                    <xAxis>
+                      <CategoryAxis label="Tháng" prefHeight="37.0" prefWidth="344.0" side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis label="Triệu" prefHeight="214.0" prefWidth="60.0" side="LEFT" />
+                    </yAxis>
+                  </BarChart>
+               </children></Pane>
+            <Pane layoutX="303.0" layoutY="433.0" opacity="0.8" prefHeight="269.0" prefWidth="235.0" style="-fx-background-color: rgb(255, 255, 255); -fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);">
+               <children>
+                  <Label alignment="CENTER" layoutX="33.0" layoutY="7.0" prefHeight="30.0" prefWidth="170.0" styleClass="\\]" text="Số phiếu cần thu" textAlignment="CENTER" textFill="WHITE" />
+                  <PieChart fx:id="numberOfStatusLabel" layoutX="-4.0" layoutY="22.0" prefHeight="248.0" prefWidth="244.0" />
+               </children></Pane>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="593.0" layoutY="460.0" prefHeight="25.0" prefWidth="222.0" style="-fx-background-color: rgba(22,163,74,0.85);" text="Thông tin quản lý" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="539.0" layoutY="514.0" prefHeight="25.0" prefWidth="150.0" text="Họ: Phạm Văn" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="704.0" layoutY="514.0" prefHeight="25.0" prefWidth="150.0" text="Tên: Nam" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="539.0" layoutY="554.0" prefHeight="25.0" prefWidth="150.0" text="SĐT: 0777777878" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="704.0" layoutY="554.0" prefHeight="25.0" prefWidth="150.0" text="Dob: 29/2/2004" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="539.0" layoutY="598.0" prefHeight="25.0" prefWidth="150.0" text="Giới tính: Nam" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="704.0" layoutY="598.0" prefHeight="25.0" prefWidth="150.0" text="ID: QL000" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="539.0" layoutY="637.0" prefHeight="25.0" prefWidth="150.0" text="Lương: 128.67 (triệu)" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="704.0" layoutY="637.0" prefHeight="25.0" prefWidth="150.0" text="CCCD: 0878987908" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <Pane layoutX="45.0" layoutY="97.0" opacity="0.8" prefHeight="320.0" prefWidth="300.0" style="-fx-background-color: rgb(255, 255, 255); -fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);">
+               <children>
+                  <Label fx:id="time" alignment="CENTER" layoutX="25.0" layoutY="87.0" prefHeight="140.0" prefWidth="250.0" text="Giờ" textAlignment="CENTER" textFill="WHITE">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="datePage0" alignment="CENTER" layoutX="65.0" layoutY="25.0" prefHeight="30.0" prefWidth="170.0" text="24/ 03/ 2024" textAlignment="CENTER" textFill="WHITE" />
+                  <Label alignment="CENTER" layoutX="47.0" layoutY="252.0" prefHeight="35.0" prefWidth="206.0" text="TP.HCM" textAlignment="CENTER" textFill="WHITE" />
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+
+   </center>
+</BorderPane>

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: rgb(240,240,240);" stylesheets="@Css/BuildingManager-CSS.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.innospace.app.SpaceManagerController">
+    <children>
+        <Pane prefHeight="720.0" prefWidth="991.0" style="-fx-background-color: rgb(240,240,240); -fx-border-width: 0px 0px 2px 0px;" styleClass="TopPane">
+            <children>
+                <TextField fx:id="TxtField__P1__search" alignment="CENTER" layoutX="281.0" layoutY="16.0" onKeyReleased="#timCanHo" prefHeight="28.0" prefWidth="330.0" promptText="Search" style="-fx-background-color: rgb(255, 255, 255); -fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);" styleClass="black-text" />
+                <ImageView fitHeight="38.0" fitWidth="38.0" layoutX="230.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../../../Picture/search.png" />
+                    </image>
+                </ImageView>
+                <Pane layoutX="41.0" layoutY="124.0" prefHeight="490.0" prefWidth="351.0" style="-fx-background-color: rgb(255, 255, 255); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0); -fx-background-radius: 20px;">
+                    <children>
+                        <TextField fx:id="TxtField__P1__1" layoutX="133.0" layoutY="27.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                        <TextField fx:id="TxtField__P1__2" layoutX="133.0" layoutY="86.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                        <TextField fx:id="TxtField__P1__4" layoutX="133.0" layoutY="213.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                        <TextField fx:id="TxtField__P1__3" layoutX="133.0" layoutY="150.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                        <TextField fx:id="TxtField__P1__5" layoutX="133.0" layoutY="269.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                        <ComboBox fx:id="comboBox__P1__3" layoutX="133.0" layoutY="345.0" prefHeight="32.0" prefWidth="90.0" style="-fx-background-radius: 10px;" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="345.0" prefHeight="32.0" prefWidth="120.0" text="Thiết bị" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="277.0" prefHeight="32.0" prefWidth="120.0" text="Số phòng tắm" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="213.0" prefHeight="32.0" prefWidth="120.0" text="Số phòng ngủ" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="150.0" prefHeight="32.0" prefWidth="120.0" text="Diện tích" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="86.0" prefHeight="32.0" prefWidth="120.0" text="Số phòng" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="27.0" prefHeight="32.0" prefWidth="120.0" text="Mã không gian" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                  <Label fx:id="Regex__P1__1" layoutX="133.0" layoutY="196.0" prefHeight="17.0" prefWidth="165.0"/>
+                  <Label fx:id="Regex__P1__2" layoutX="133.0" layoutY="252.0" prefHeight="17.0" prefWidth="165.0" />
+                    </children>
+                </Pane>
+                <Button fx:id="bnt__P1__add" contentDisplay="GRAPHIC_ONLY" layoutX="40.0" layoutY="644.0" mnemonicParsing="false" onMouseClicked="#themCanHo" prefHeight="32.0" prefWidth="100.0" style="-fx-background-radius: 20px;" text="Thêm " textFill="WHITE">
+                    <graphic>
+                        <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../Picture/add2.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="bnt__P1__update" contentDisplay="GRAPHIC_ONLY" layoutX="166.0" layoutY="644.0" mnemonicParsing="false" onMouseClicked="#suaCanHo" prefHeight="32.0" prefWidth="100.0" style="-fx-background-radius: 20px;" text="Sửa" textFill="WHITE">
+                    <graphic>
+                        <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../Picture/update.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <Button fx:id="bnt__P1__delete" contentDisplay="GRAPHIC_ONLY" layoutX="291.0" layoutY="644.0" mnemonicParsing="false" onMouseClicked="#xoaCanHo" prefHeight="32.0" prefWidth="100.0" style="-fx-background-radius: 20px;" text="Xóa" textFill="WHITE">
+                    <graphic>
+                        <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../../../Picture/delete.png" />
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+                <TableView fx:id="table__P1__1" layoutX="414.0" layoutY="117.0" onMouseClicked="#showWorkspace" prefHeight="580.0" prefWidth="520.0" style="-fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);">
+                    <columns>
+                        <TableColumn fx:id="maCanHoTable" prefWidth="75.0" text="Mã không gian" />
+                        <TableColumn fx:id="soPhongTable" prefWidth="34.000030517578125" text="Số phòng" />
+                  <TableColumn fx:id="maToaNhaTable" prefWidth="52.66668701171875" text="Mã cơ sở" />
+                  <TableColumn fx:id="dienTichTable" prefWidth="66.00006103515625" text="Diện tích" />
+                  <TableColumn fx:id="soPhongNguTable" prefWidth="75.3333740234375" text="Số phòng ngủ" />
+                  <TableColumn fx:id="soPhongTamTable" minWidth="2.6666259765625" prefWidth="30.6666259765625" text="Số phòng tắm" />
+                  <TableColumn fx:id="noiThatTable" prefWidth="86.66668701171875" text="Thiết bị" />
+                  <TableColumn fx:id="trangthai" prefWidth="72.7999267578125" text="Tình Trạng " />
+                    </columns>
+                </TableView>
+                <Label alignment="CENTER" contentDisplay="CENTER" layoutX="103.0" layoutY="77.0" prefHeight="30.0" prefWidth="280.0" style="-fx-background-color: rgba(22,163,74,0.18); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);" text="Thông tin không gian">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                </Label>
+            </children>
+        </Pane>
+    </children>
+
+</Pane>

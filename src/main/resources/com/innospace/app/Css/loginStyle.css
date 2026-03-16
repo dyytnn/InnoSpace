@@ -1,0 +1,101 @@
+/* ============================================================
+   LOGIN STYLE - Co-working Space: Green Theme
+   ============================================================ */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+/* ===== LEFT PANEL ===== */
+.left-panel {
+    -fx-background-color: #14532d;
+    -fx-padding: 50 40 50 40;
+}
+
+.brand-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #86efac;
+    -fx-font-size: 14px;
+}
+
+.brand-desc {
+    -fx-text-fill: #4ade80;
+    -fx-font-size: 12px;
+}
+
+/* ===== RIGHT PANEL ===== */
+.right-panel {
+    -fx-background-color: #f0fdf4;
+    -fx-padding: 60 60 60 60;
+}
+
+.login-title {
+    -fx-text-fill: #14532d;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+    -fx-padding: 4 0 0 0;
+}
+
+/* ===== FORM FIELDS ===== */
+.field-label {
+    -fx-text-fill: #374151;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.input-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #bbf7d0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0 14 0 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e293b;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.04), 4, 0, 0, 1);
+}
+
+.input-field:focused {
+    -fx-border-color: #16a34a;
+    -fx-background-color: #ffffff;
+    -fx-effect: dropshadow(gaussian, rgba(22,163,74,0.2), 8, 0, 0, 0);
+}
+
+/* ===== BUTTON ===== */
+.login-button {
+    -fx-background-color: #16a34a;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(22,163,74,0.4), 10, 0, 0, 3);
+}
+
+.login-button:hover {
+    -fx-background-color: #15803d;
+    -fx-effect: dropshadow(gaussian, rgba(22,163,74,0.55), 14, 0, 0, 4);
+}
+
+.login-button:pressed {
+    -fx-background-color: #166534;
+    -fx-effect: none;
+}
+
+/* ===== ERROR LABEL ===== */
+.error-label {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 12px;
+    -fx-alignment: center;
+}

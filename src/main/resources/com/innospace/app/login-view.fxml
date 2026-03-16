@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<HBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.innospace.app.LoginController"
+      prefHeight="500.0" prefWidth="820.0">
+    <stylesheets>
+        <URL value="@Css/loginStyle.css"/>
+    </stylesheets>
+
+    <!-- ===== LEFT PANEL: Branding ===== -->
+    <VBox styleClass="left-panel" prefWidth="380" alignment="CENTER" spacing="24">
+        <ImageView fitWidth="180" fitHeight="180" preserveRatio="true">
+            <image><Image url="@../../../Picture/innospace_logo.png"/></image>
+        </ImageView>
+        <Label text="INNOSpace" styleClass="brand-title"/>
+        <Label text="Quản lý Co-working Space" styleClass="brand-subtitle"/>
+        <Label text="Không gian · Dịch vụ · Hợp đồng thuê" styleClass="brand-desc"/>
+    </VBox>
+
+    <!-- ===== RIGHT PANEL: Login Form ===== -->
+    <VBox styleClass="right-panel" prefWidth="440" alignment="CENTER" spacing="0">
+
+        <Label text="Chào mừng trở lại" styleClass="login-title"/>
+        <Label text="Đăng nhập để tiếp tục" styleClass="login-subtitle"/>
+
+        <VBox spacing="6" maxWidth="320" fillWidth="true">
+            <VBox.margin><Insets top="32"/></VBox.margin>
+            <Label text="Tên đăng nhập" styleClass="field-label"/>
+            <TextField fx:id="usernameField" styleClass="input-field"
+                       promptText="Nhập tên đăng nhập" prefHeight="44" maxWidth="320"/>
+        </VBox>
+
+        <VBox spacing="6" maxWidth="320" fillWidth="true">
+            <VBox.margin><Insets top="16"/></VBox.margin>
+            <Label text="Mật khẩu" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" styleClass="input-field"
+                           promptText="Nhập mật khẩu" prefHeight="44" maxWidth="320"/>
+        </VBox>
+
+        <Button fx:id="loginButton" text="ĐĂNG NHẬP"
+                onAction="#onHelloButtonClick"
+                styleClass="login-button"
+                prefWidth="320" prefHeight="46" maxWidth="320">
+            <VBox.margin><Insets top="28"/></VBox.margin>
+        </Button>
+
+        <Label fx:id="welcomeText" styleClass="error-label" wrapText="true" maxWidth="320">
+            <VBox.margin><Insets top="12"/></VBox.margin>
+        </Label>
+
+    </VBox>
+</HBox>

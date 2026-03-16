@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" style="-fx-background-color: rgb(240,240,240);" stylesheets="@Css/BuildingManager-CSS.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.innospace.app.BossController">
+          <children>
+              <Pane prefHeight="720.0" prefWidth="1045.0" style="-fx-background-color: rgb(240,240,240); -fx-border-width: 0px 0px 2px 0px;" styleClass="TopPane">
+                  <children>
+                      <TextField fx:id="TxtField__P1__search" alignment="CENTER" layoutX="281.0" layoutY="16.0" prefHeight="28.0" prefWidth="330.0" promptText="Search" style="-fx-background-color: rgb(255, 255, 255); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);" />
+                      <DatePicker fx:id="date1" layoutX="497.0" layoutY="70.0" prefHeight="25.0" prefWidth="100.0" style="-fx-background-radius: 10px;" />
+                      <DatePicker fx:id="date2" layoutX="622.0" layoutY="70.0" prefHeight="25.0" prefWidth="100.0" style="-fx-background-radius: 10px;" />
+                      <Button fx:id="searchButton" layoutX="734.0" layoutY="70.0" mnemonicParsing="false" onAction="#searchDaypage3" text="Tìm Kiếm" />
+                      <Button fx:id="resetButton" layoutX="827.0" layoutY="70.0" mnemonicParsing="false" onAction="#resetDay" text="Đặt Lại" />
+                      <ImageView fitHeight="38.0" fitWidth="38.0" layoutX="230.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true">
+                          <image>
+                              <Image url="@../../../Picture/search.png" />
+                          </image>
+                      </ImageView>
+            <Pane layoutX="33.0" layoutY="121.0" prefHeight="490.0" prefWidth="420.0" style="-fx-background-color: rgb(255, 255, 255); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 0); -fx-background-radius: 20px;">
+               <children>
+                          <TextField fx:id="TxtField__r1" layoutX="216.0" layoutY="27.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                          <TextField fx:id="TxtField__r2" layoutX="216.0" layoutY="86.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                          <TextField fx:id="TxtField__r3" layoutX="216.0" layoutY="213.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                          <TextField fx:id="TxtField__r4" layoutX="216.0" layoutY="150.0" prefHeight="32.0" prefWidth="165.0" style="-fx-background-color: rgb(240,240,240);" styleClass="black-text" />
+                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="213.0" prefHeight="32.0" prefWidth="120.0" text="Chi phí vận hành" textFill="WHITE">
+                              <font>
+                                  <Font name="System Bold" size="13.0" />
+                              </font>
+                  </Label>
+                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="150.0" prefHeight="32.0" prefWidth="120.0" text="Mã nhân viên" textFill="WHITE">
+                              <font>
+                                  <Font name="System Bold" size="13.0" />
+                              </font>
+                  </Label>
+                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="86.0" prefHeight="32.0" prefWidth="120.0" text="Mã cơ sở" textFill="WHITE">
+                              <font>
+                                  <Font name="System Bold" size="13.0" />
+                              </font>
+                  </Label>
+                          <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="27.0" prefHeight="32.0" prefWidth="120.0" text="Mã phiếu báo cáo" textFill="WHITE">
+                              <font>
+                                  <Font name="System Bold" size="13.0" />
+                              </font>
+                  </Label>
+                  <Label alignment="CENTER" contentDisplay="CENTER" layoutX="21.0" layoutY="277.0" prefHeight="32.0" prefWidth="120.0" text="Ngày" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <DatePicker fx:id="Date_page3" layoutX="216.0" layoutY="278.0" prefHeight="30.0" prefWidth="165.0" />
+               </children>
+            </Pane>
+                    <Button fx:id="bnt__P1__add" contentDisplay="GRAPHIC_ONLY" layoutX="52.0" layoutY="644.0" mnemonicParsing="false" onAction="#handleAddReport" prefHeight="32.0" prefWidth="100.0" style="-fx-background-radius: 20px;" text="Thêm " textFill="WHITE">
+                        <graphic>
+                            <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../../Picture/add2.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+            </Button>
+                    <Button fx:id="bnt__P1__update" contentDisplay="GRAPHIC_ONLY" layoutX="198.0" layoutY="644.0" mnemonicParsing="false" onAction="#handEditReport" prefHeight="32.0" prefWidth="100.0" style="-fx-background-radius: 20px;" text="Sửa" textFill="WHITE" />
+                    <Button fx:id="bnt__P1__delete" contentDisplay="GRAPHIC_ONLY" layoutX="342.0" layoutY="644.0" mnemonicParsing="false" onAction="#handleDeleReport" prefHeight="32.0" prefWidth="100.0" style="-fx-background-radius: 20px;" text="Xóa" textFill="WHITE">
+                        <graphic>
+                            <ImageView fitHeight="30" fitWidth="40" pickOnBounds="true" preserveRatio="true">
+                                <image>
+                                    <Image url="@../../../Picture/delete.png" />
+                                </image>
+                            </ImageView>
+                        </graphic>
+            </Button>
+                        <TableView fx:id="table__view3" layoutX="497.0" layoutY="117.0" prefHeight="580.0" prefWidth="540.0" style="-fx-background-radius: 20px; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);">
+                           <columns>
+                                    <TableColumn fx:id="maBaoCaoColumn" prefWidth="75.0" text="Mã Báo Cáo" />
+                                    <TableColumn fx:id="maQuanLiColumn" prefWidth="75.0" text="Mã Quản Lí" />
+                                    <TableColumn fx:id="maToaNha1Column" prefWidth="75.0" text="Mã Tòa Nhà" />
+                                    <TableColumn fx:id="ngayColumn" prefWidth="75.0" text="Ngày" />
+                                    <TableColumn fx:id="doanhThuColumn" prefWidth="75.0" text="Doanh Thu Hàng Tháng" />
+                                    <TableColumn fx:id="monthlyOpexColumn" prefWidth="75.0" text="Chi Phí Vân " />
+                                    <TableColumn fx:id="loiNhuanColumn" prefWidth="75.0" text="Lợi Nhuận Hàng Tháng" />
+                                </columns>
+                        </TableView>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="103.0" layoutY="77.0" prefHeight="30.0" prefWidth="280.0" style="-fx-background-color: rgba(22,163,74,0.18); -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.5), 10, 0, 0, 0);" text="Thông tin cơ sở">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+                      <ImageView fitHeight="30" fitWidth="40" layoutX="233.0" layoutY="645.0" pickOnBounds="true" preserveRatio="true">
+                          <image>
+                              <Image url="@../../../Picture/update.png" />
+                          </image>
+                      </ImageView>
+                  </children>
+              </Pane>
+          </children>
+
+</Pane>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="bp" prefHeight="720.0" prefWidth="1024.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.innospace.app.CustomerController">
+    <stylesheets>
+        <URL value="@Css/BuildingManager-CSS.css"/>
+    </stylesheets>
+
+    <!-- ===== SIDEBAR ===== -->
+    <left>
+        <VBox prefWidth="200.0" prefHeight="720.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+
+            <!-- Logo -->
+            <VBox alignment="CENTER" spacing="6"
+                  style="-fx-padding: 20 10 16 10; -fx-border-color: #243447; -fx-border-width: 0 0 1 0;">
+                <ImageView fitWidth="72" fitHeight="72" preserveRatio="true"
+                           onMouseClicked="#page0" pickOnBounds="true">
+                    <image><Image url="@../../../Picture/innospace_logo.png"/></image>
+                </ImageView>
+                <Label text="INNOSpace"
+                       style="-fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <Label text="Thành viên"
+                       style="-fx-text-fill: #64748b; -fx-font-size: 11px;"/>
+            </VBox>
+
+            <!-- Nav items -->
+            <Button alignment="BASELINE_LEFT" graphicTextGap="12" onMouseClicked="#page1"
+                    prefHeight="54" prefWidth="200" styleClass="nav-btn" text="Dịch vụ">
+                <graphic><ImageView fitHeight="20" fitWidth="20" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@../../../Picture/service.png"/></image>
+                </ImageView></graphic>
+            </Button>
+            <Button alignment="BASELINE_LEFT" graphicTextGap="12" onMouseClicked="#page2"
+                    prefHeight="54" prefWidth="200" styleClass="nav-btn" text="Hóa đơn">
+                <graphic><ImageView fitHeight="20" fitWidth="20" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@../../../Picture/bill.png"/></image>
+                </ImageView></graphic>
+            </Button>
+            <Pane VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="logout" onAction="#logOut" prefHeight="36" prefWidth="160"
+                    styleClass="logOutBtn" text="Đăng xuất">
+                <VBox.margin><Insets bottom="20" left="20" right="20"/></VBox.margin>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- ===== CONTENT ===== -->
+    <center>
+        <VBox fx:id="mp" styleClass="content-area" onMouseClicked="#loadPage0"
+              prefHeight="720.0" prefWidth="824.0" BorderPane.alignment="CENTER">
+
+            <!-- Top bar -->
+            <HBox prefHeight="60" styleClass="TopPane" alignment="CENTER_LEFT">
+                <padding><Insets left="24" right="24"/></padding>
+                <Label text="Tổng quan" style="-fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill:#1a2535;"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label fx:id="datePage0" style="-fx-text-fill:#64748b; -fx-font-size:13px;"/>
+                <Label fx:id="time" text=" " style="-fx-text-fill:#2563eb; -fx-font-size:13px; -fx-font-weight:bold; -fx-padding:0 0 0 8;"/>
+            </HBox>
+
+            <!-- Body -->
+            <Pane VBox.vgrow="ALWAYS">
+
+                <!-- Thông tin hợp đồng thuê -->
+                <VBox layoutX="24" layoutY="20" styleClass="card" prefWidth="360" prefHeight="200" spacing="0">
+                    <Label text="Thông tin hợp đồng thuê"
+                           style="-fx-font-size:13px; -fx-font-weight:bold; -fx-text-fill:#1a2535; -fx-padding:12 16 8 16;"/>
+                    <GridPane layoutX="16" layoutY="44" hgap="16" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="160"/>
+                            <ColumnConstraints prefWidth="160"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints prefHeight="34"/>
+                            <RowConstraints prefHeight="34"/>
+                            <RowConstraints prefHeight="34"/>
+                        </rowConstraints>
+                        <Label text="Thời hạn hợp đồng:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <Label fx:id="termLabel" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px; -fx-font-weight:bold;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Tiền cọc:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="deposiLabel" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px; -fx-font-weight:bold;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Tiền thuê/tháng:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <Label fx:id="rentLabel" text="—" style="-fx-text-fill:#2563eb; -fx-font-size:13px; -fx-font-weight:bold;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Hóa đơn tháng -->
+                <VBox layoutX="404" layoutY="20" styleClass="card" prefWidth="200" prefHeight="200" alignment="CENTER" spacing="10">
+                    <Label text="Hóa đơn tháng này" style="-fx-text-fill:#64748b; -fx-font-size:12px;"/>
+                    <Label fx:id="monthlyBillLabel" text="—"
+                           style="-fx-text-fill:#1a2535; -fx-font-size:22px; -fx-font-weight:bold;"/>
+                    <Label fx:id="statusOfMonthlyBills" text=" "
+                           style="-fx-text-fill:#2563eb; -fx-font-size:13px;"/>
+                </VBox>
+
+                <!-- Pie chart -->
+                <VBox layoutX="624" layoutY="20" styleClass="card" prefWidth="175" prefHeight="200" spacing="0">
+                    <Label text="Tổng quan hóa đơn"
+                           style="-fx-font-size:11px; -fx-font-weight:bold; -fx-text-fill:#1a2535; -fx-padding:10 10 4 10;"/>
+                    <PieChart fx:id="pieChart" prefHeight="160" prefWidth="175" VBox.vgrow="ALWAYS" legendVisible="false"/>
+                </VBox>
+
+                <!-- Thông tin cá nhân -->
+                <VBox layoutX="24" layoutY="240" styleClass="card" prefWidth="360" prefHeight="200" spacing="0">
+                    <Label text="Thông tin cá nhân"
+                           style="-fx-font-size:13px; -fx-font-weight:bold; -fx-text-fill:#1a2535; -fx-padding:12 16 8 16;"/>
+                    <GridPane layoutX="16" layoutY="44" hgap="16" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints prefWidth="80"/>
+                            <ColumnConstraints prefWidth="250"/>
+                        </columnConstraints>
+                        <rowConstraints>
+                            <RowConstraints prefHeight="30"/>
+                            <RowConstraints prefHeight="30"/>
+                            <RowConstraints prefHeight="30"/>
+                            <RowConstraints prefHeight="30"/>
+                            <RowConstraints prefHeight="30"/>
+                        </rowConstraints>
+                        <Label text="Họ tên:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="0"/>
+                        <Label fx:id="fullname" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="SĐT:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="1"/>
+                        <Label fx:id="phone" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Ngày sinh:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="2"/>
+                        <Label fx:id="dob" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Giới tính:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="3"/>
+                        <Label fx:id="gender" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="CCCD:" style="-fx-text-fill:#64748b; -fx-font-size:12px;" GridPane.rowIndex="4"/>
+                        <Label fx:id="CCCD" text="—" style="-fx-text-fill:#1a2535; -fx-font-size:13px;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+                </VBox>
+
+                <!-- Người dùng chung -->
+                <VBox layoutX="404" layoutY="240" styleClass="card" prefWidth="395" prefHeight="200" spacing="0">
+                    <Label text="Người dùng chung"
+                           style="-fx-font-size:13px; -fx-font-weight:bold; -fx-text-fill:#1a2535; -fx-padding:12 16 8 16;"/>
+                    <TableView fx:id="cohabitantTable" prefHeight="155" prefWidth="395" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="nameCol" prefWidth="130" text="Họ &amp; Tên"/>
+                            <TableColumn fx:id="phoneCol" prefWidth="100" text="SĐT"/>
+                            <TableColumn fx:id="dobCol" prefWidth="90" text="Năm sinh"/>
+                            <TableColumn fx:id="genderCol" prefWidth="75" text="Giới tính"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+            </Pane>
+        </VBox>
+    </center>
+</BorderPane>
